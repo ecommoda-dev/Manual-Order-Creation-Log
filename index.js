@@ -1,8 +1,15 @@
 // ══════════════════════════════════════════════════════════════════════
-// draft-to-live-cod-manual-order-creation-worker  —  v2.0.1
+// draft-to-live-cod-manual-order-creation-worker  —  v2.1.0
 // ══════════════════════════════════════════════════════════════════════
-// skills: worker-builder v3.7.0 · constants v3.1.0 · shopify-graphql-helper v2.1.0 · shopify-webhook-helper — 24-09-2026
+// skills: worker-builder v3.7.0 · constants v6.5.0 · shopify-graphql-helper v3.4.0 · shopify-webhook-helper — 27-12-2026
 // ══════════════════════════════════════════════════════════════════════
+// v2.1.0 (27-12-2026) — ترقية Shopify Admin API من 2026-01 لـ 2026-10
+//   (`ecommoda-constants` §1 · `shopify-graphql-helper` v3.4.0 §1B). الـ
+//   API_VERSION بس — كل مستندات GraphQL (6) اتفحصت على سكيما 2026-10 ومفيش
+//   حقل اتشال. مفيش ميوتيشن من اللي بقت محتاجة @idempotent ولا
+//   displayFulfillmentStatus gate ولا فلتر ميتافيلد. 🟡 `paymentPending` في
+//   draftOrderComplete deprecated بس لسه شغّال على 2026-10 — متساب.
+// ──────────────────────────────────────────────────────────────────────
 // v2.0.1 (24-09-2026) — الحارس الديناميكي لقيم اللوج (الطبقة ٥، worker-builder
 //   Step 7-ج) + استبدال check-log-values.mjs بالنسخة المصلَّحة (v3.1 — بتمسك
 //   object shorthand `{ tool, type }` اللي كانت بتعدّي في صمت). §LOG-REG:
@@ -94,8 +101,8 @@ const TOOL_NAME    = 'manual_order_creation';
 // snake_case صغير هنا عشان تطابق باقي قيم tool في d1-schema.md (كلها
 // lowercase). لو تفضّل القيمة الأصلية بالحروف الكبيرة، استخدم
 // ecommoda-tool-rename skill بعد النشر لتفادي orphan records.
-const VERSION      = '2.0.1';
-const API_VERSION  = '2026-01';
+const VERSION      = '2.1.0';
+const API_VERSION  = '2026-10';
 
 // ─── §CONSTANTS::logValues ───
 // 🔴 قيم `type` المسجّلة لهذه الأداة في `ecommoda-constants` §7 (Rule 7):

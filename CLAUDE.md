@@ -9,7 +9,7 @@
 حذف الـ Draft الأصلي. السبب: الموظف مالوش scope يختار COD وقت التكميل اليدوي،
 والتكميل من غيره بيكسر التوافق مع Treasury / COD Payment Center.
 **مين بيستخدمها:** بتشتغل لوحدها على ويبهوك · الواجهة للمراقبة والسجل بس
-**الإصدار:** Worker `v2.0.0` · الواجهة `v2.0.0`   ← الاتنين مستقلين، طبيعي يختلفوا
+**الإصدار:** Worker `v2.1.0` · الواجهة `v2.0.0`   ← الاتنين مستقلين، طبيعي يختلفوا
 (اتساووا هنا لأن التسليم واحد غيّر الاتنين — مش قاعدة)
 
 ## الروابط
@@ -161,11 +161,19 @@ git show fe27b76:1.0.html
 |---|---|
 | ecommoda-worker-builder | v3.7.0 |
 | ecommoda-html-builder | v7.1.0 |
-| ecommoda-constants | v3.1.0 |
-| shopify-graphql-helper | v2.1.0 |
+| ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
+| shopify-graphql-helper | v3.4.0 (§1B ترقية 2026-10 فقط — باقي البنود ماتراجعتش) |
 | shopify-webhook-helper | (بلا إصدار — مش في نظام الإصدارات) |
 
-آخر مطابقة: 24-09-2026 · `index.js` v2.0.1 · `index.html` v2.0.0
+آخر مطابقة: 27-12-2026 · `index.js` v2.1.0 · `index.html` v2.0.0
+
+✅ **Shopify Admin API بقى `2026-10`** (`index.js` v2.1.0 — 27-12-2026). الـ
+6 مستندات GraphQL اتفحصت على سكيما 2026-10 (probe) وكلها سليمة؛ مفيش ميوتيشن
+محتاجة `@idempotent` ولا gate على `displayFulfillmentStatus` ولا فلتر ميتافيلد.
+
+🟡 **حقل deprecated متساب عن قصد:** `draftOrderComplete(paymentPending:)` —
+deprecated بس لسه شغّال على 2026-10 (`index.js` ثابت `DRAFT_ORDER_COMPLETE_MUTATION`
++ النداء `paymentPending: true`). الهجرة لـ payment terms قرار منفصل.
 
 ✅ **الحارس الديناميكي لقيم اللوج (الطبقة ٥ — worker-builder Step 7-ج) اتنفّذ
 في `index.js` v2.0.1 (24-09-2026)**، مع استبدال `check-log-values.mjs`
@@ -226,6 +234,6 @@ git show fe27b76:1.0.html
 
 ---
 
-آخر تحديث: 24-09-2026 — الحارس الديناميكي لقيم اللوج (الطبقة ٥) + check-log-values.mjs المصلَّح
+آخر تحديث: 27-12-2026 — ترقية Shopify Admin API لـ 2026-10 (index.js v2.1.0)
 
 </div>
