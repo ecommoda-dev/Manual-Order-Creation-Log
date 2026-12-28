@@ -2,15 +2,14 @@
 
 # تحويل الأوردر اليدوي لـ COD (`Manual-Order-Creation-Log`)
 
-![version](https://img.shields.io/badge/version-v2.0.0-blue)
+![version](https://img.shields.io/badge/version-v2.1.0-blue)
 
 **بتعمل إيه:** بتحوّل الـ Draft Order اللي الموظف بيعمله يدوي من Shopify Admin
 لأوردر COD حقيقي — clone + `draftOrderComplete` بـ COD gateway ثابت، وبعدها
 حذف الـ Draft الأصلي. السبب: الموظف مالوش scope يختار COD وقت التكميل اليدوي،
 والتكميل من غيره بيكسر التوافق مع Treasury / COD Payment Center.
 **مين بيستخدمها:** بتشتغل لوحدها على ويبهوك · الواجهة للمراقبة والسجل بس
-**الإصدار:** Worker `v2.2.0` · الواجهة `v2.0.0`   ← الاتنين مستقلين، طبيعي يختلفوا
-(اتساووا هنا لأن التسليم واحد غيّر الاتنين — مش قاعدة)
+**الإصدار:** Worker `v2.2.0` · الواجهة `v2.1.0`   ← الاتنين مستقلين، طبيعي يختلفوا
 
 ## الروابط
 
@@ -160,12 +159,26 @@ git show fe27b76:1.0.html
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
 | ecommoda-worker-builder | v4.6.1 |
-| ecommoda-html-builder | v7.1.0 |
+| ecommoda-html-builder | v10.7.0 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (§1B ترقية 2026-10 فقط — باقي البنود ماتراجعتش) |
 | shopify-webhook-helper | (بلا إصدار — مش في نظام الإصدارات) |
 
-آخر مطابقة: 28-12-2026 · `index.js` v2.2.0 · `index.html` v2.0.0
+آخر مطابقة: 28-12-2026 · `index.js` v2.2.0 · `index.html` v2.1.0
+
+✅ **`html-builder` v7.1.0 → v10.7.0** (`index.html` v2.1.0 — 28-12-2026، واجهة بس): سجل
+العمليات على **EcoTable v1.0.0** (server — نفس باراميترات `get_logs*` بالحرف: `types` ·
+`employees` · `search` · `dateFrom/dateTo` · `sortBy/sortDir` بمفاتيح `LOG_SORT_COLUMNS`؛
+التصدير بـ `logTable.params()` وبانر القصّ جوّه الجدول) · نافذة الإعدادات (#54) + عرض الفحص
+الموحّد (#55) · خروج تلقائي ٦٠ د + خروج يدوي بلا `confirm` (#52) · شاشة الدخول على القالب
+(#58/#59 — «اختيار سريع» بمفتاح `manual_order_creation_recent_users` المشتق من `LS_SECRET`) ·
+`cairoDateStr` من `cairoParts` (شيل `cairoNow()` المزاحة + `getUTC*` — v9.0.0) · `#6b7280` →
+`#4b5563` · إصلاح `.cl-tag.change` (كانت `var(--on-accent)beb` باظة). صفر Worker · `MIN_WORKER_VERSION`
+فضل `2.0.0` · صفر قيمة D1.
+⚪ **فلتر «النتيجة» اتشال من السجل** — كان على الصفحة المعروضة بس (H5). رجوعه محتاج باراميتر
+`results` في `buildLogFilterSQL`/`logParamsFrom` (تعديل Worker — مش في التمريرة دي).
+⚪ `index.js` سطر `T12:00:00.000Z` في حدود اليوم (`TIME-day-bounds-noon` — constants 🟡) — Worker، برّه التمريرة.
+⚪ الأداة مالهاش Freeze on Scroll (هيدر + تابات) — اتسابت زي ما هي.
 
 ✅ **`worker-builder` v3.7.0 → v4.6.1** (`index.js` v2.2.0 — 28-12-2026): `getAccessToken`
 بـ `OAUTH_MAX_ATTEMPTS` · `actualQueryCost` في `shopifyGQL` و`diag` · سطري التطبيق والإصدار
@@ -241,7 +254,9 @@ deprecated بس لسه شغّال على 2026-10 (`index.js` ثابت `DRAFT_ORD
 
 ---
 
-آخر تحديث: 28-12-2026 — مطابقة `ecommoda-worker-builder` v4.6.1: retry لـ OAuth + تكلفة الاستعلام وسطري التطبيق والإصدار في `diag` + كاسر تعادل في ترتيب السجل (index.js v2.2.0)
+آخر تحديث: 28-12-2026 — مطابقة `ecommoda-html-builder` v10.7.0: السجل على EcoTable · الإعدادات والفحص الموحّد · خروج تلقائي · شاشة الدخول #58/#59 (index.html v2.1.0)
+
+آخر تحديث قبله: 28-12-2026 — مطابقة `ecommoda-worker-builder` v4.6.1: retry لـ OAuth + تكلفة الاستعلام وسطري التطبيق والإصدار في `diag` + كاسر تعادل في ترتيب السجل (index.js v2.2.0)
 
 آخر تحديث قبله: 27-12-2026 — ترقية Shopify Admin API لـ 2026-10 (index.js v2.1.0)
 
