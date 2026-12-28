@@ -9,7 +9,7 @@
 حذف الـ Draft الأصلي. السبب: الموظف مالوش scope يختار COD وقت التكميل اليدوي،
 والتكميل من غيره بيكسر التوافق مع Treasury / COD Payment Center.
 **مين بيستخدمها:** بتشتغل لوحدها على ويبهوك · الواجهة للمراقبة والسجل بس
-**الإصدار:** Worker `v2.1.0` · الواجهة `v2.0.0`   ← الاتنين مستقلين، طبيعي يختلفوا
+**الإصدار:** Worker `v2.2.0` · الواجهة `v2.0.0`   ← الاتنين مستقلين، طبيعي يختلفوا
 (اتساووا هنا لأن التسليم واحد غيّر الاتنين — مش قاعدة)
 
 ## الروابط
@@ -41,10 +41,10 @@ POST /webhook   ← Shopify Webhook Subscription · Topic: DRAFT_ORDERS_CREATE
 |---|---|
 | `health` (أو فاضي) | اسم الأداة والإصدار و`apiVersion` |
 | `get_config` | نسخة الـ Worker — الواجهة بتقارنها بـ `MIN_WORKER_VERSION` عندها |
-| `diag` | فحص ذاتي بدون كتابة: المتغيّرات وأطوالها · D1 · OAuth · صلاحيات التطبيق · `throttleStatus` · التوقيت المحسوب. **صفر قيمة سر** |
+| `diag` | فحص ذاتي بدون كتابة: المتغيّرات وأطوالها · D1 · OAuth · صلاحيات التطبيق · **تطبيق شوبيفاي (Custom App)** · **شوبيفاي API version (المطلوب · الفعلي)** · `throttleStatus` · `actualQueryCost` · التوقيت المحسوب. **صفر قيمة سر** |
 | `get_monitor_stats` | عدّادات النهار (completed/skipped/failed) + **عدّاد مستقل لكل `extra.result`** + آخر عملية |
 | `check_employee` · `register_pin` · `verify_employee` · `log_logout` · `get_employees` | Universal D1 Auth |
-| `get_logs` · `get_logs_count` · `get_logs_export` | السجل |
+| `get_logs` · `get_logs_count` · `get_logs_export` | السجل — `get_logs` بيقبل `sortBy` (`date`·`time`·`employee`·`orderName`·`type`·`result`) + `sortDir` (`asc`/`desc`)؛ من غيرهم أو بقيمة برّه القايمة = `timestamp DESC, id DESC` |
 
 ## D1
 
@@ -159,13 +159,20 @@ git show fe27b76:1.0.html
 
 | المهارة | الإصدار وقت آخر تعديل |
 |---|---|
-| ecommoda-worker-builder | v3.7.0 |
+| ecommoda-worker-builder | v4.6.1 |
 | ecommoda-html-builder | v7.1.0 |
 | ecommoda-constants | v6.5.0 (§1 API Version فقط — باقي البنود ماتراجعتش) |
 | shopify-graphql-helper | v3.4.0 (§1B ترقية 2026-10 فقط — باقي البنود ماتراجعتش) |
 | shopify-webhook-helper | (بلا إصدار — مش في نظام الإصدارات) |
 
-آخر مطابقة: 27-12-2026 · `index.js` v2.1.0 · `index.html` v2.0.0
+آخر مطابقة: 28-12-2026 · `index.js` v2.2.0 · `index.html` v2.0.0
+
+✅ **`worker-builder` v3.7.0 → v4.6.1** (`index.js` v2.2.0 — 28-12-2026): `getAccessToken`
+بـ `OAUTH_MAX_ATTEMPTS` · `actualQueryCost` في `shopifyGQL` و`diag` · سطري التطبيق والإصدار
+في `diag` (`diagShopifyApp` بنفس `API_VERSION`) · كاسر تعادل `id` في `orderByClause` ·
+`check-log-values.mjs` v3.2. حارس `WORKER_SECRET` وحراسة `limit`/`offset` كانوا موجودين من
+v2.0.0. مسار `POST /webhook` (HMAC بـ `CLIENT_SECRET`) **ما اتلمسش**. بنود v4.0.0 الـ 🔴
+مالهاش أثر هنا (مفيش ميوتيشن من الـ١٥ ولا `barcode` ولا gate على `displayFulfillmentStatus`).
 
 ✅ **Shopify Admin API بقى `2026-10`** (`index.js` v2.1.0 — 27-12-2026). الـ
 6 مستندات GraphQL اتفحصت على سكيما 2026-10 (probe) وكلها سليمة؛ مفيش ميوتيشن
@@ -234,6 +241,8 @@ deprecated بس لسه شغّال على 2026-10 (`index.js` ثابت `DRAFT_ORD
 
 ---
 
-آخر تحديث: 27-12-2026 — ترقية Shopify Admin API لـ 2026-10 (index.js v2.1.0)
+آخر تحديث: 28-12-2026 — مطابقة `ecommoda-worker-builder` v4.6.1: retry لـ OAuth + تكلفة الاستعلام وسطري التطبيق والإصدار في `diag` + كاسر تعادل في ترتيب السجل (index.js v2.2.0)
+
+آخر تحديث قبله: 27-12-2026 — ترقية Shopify Admin API لـ 2026-10 (index.js v2.1.0)
 
 </div>
