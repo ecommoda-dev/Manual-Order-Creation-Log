@@ -33,7 +33,7 @@ POST /webhook   ← Shopify Webhook Subscription · Topic: DRAFT_ORDERS_CREATE
 
 | الملف | إيه ده |
 |---|---|
-| `index.js` | كود الـ Worker (`v2.1.0`) — بينشر أوتوماتيك على `main` عبر Workers Builds |
+| `index.js` | كود الـ Worker (`v2.2.0`) — بينشر أوتوماتيك على `main` عبر Workers Builds |
 | `wrangler.toml` | اسم الـ Worker + D1 binding + الـ vars |
 | `index.html` | الواجهة (`v2.0.0`) — بتتنشر عبر GitHub Pages |
 | ~~`Index.html`~~ | اتشالت — 23-09-2026، قرار أحمد. الرابط الوحيد: `https://ecommoda-dev.github.io/Manual-Order-Creation-Log/` |
