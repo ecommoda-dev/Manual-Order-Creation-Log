@@ -1871,7 +1871,11 @@ async function runDiag() {
   btn.textContent = '⏳ جارٍ الفحص…';
   box.innerHTML = '';
   try {
-    renderDiag(await apiGet('diag'));
+    const d = await apiGet('diag');
+    // اسم الأداة ونسخة الـ Worker في رأس الرد مش جوّه checks — سطر معلومة (كان ظاهر في العرض القديم)
+    const checks = Array.isArray(d?.checks) && d.version
+      ? [{ label: 'نسخة الـ Worker', detail: `${d.tool ? d.tool + ' ' : ''}v${d.version}` }, ...d.checks] : d?.checks;
+    renderDiag({ ...d, checks });
   } catch (e) {
     box.innerHTML = `<div class="diag-row fail">❌ <b>الفحص ما اتنفّذش</b> — ${esc(e.message)}</div>`;
   } finally {
